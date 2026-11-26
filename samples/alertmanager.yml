@@ -1,0 +1,23 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: default-slack
+  group_by: ["alertname", "service"]
+  repeat_interval: 4h
+  routes:
+    - matchers:
+        - severity="critical"
+      receiver: pagerduty-oncall
+    - matchers:
+        - team="legacy"
+      receiver: missing-receiver
+
+receivers:
+  - name: default-slack
+    slack_configs:
+      - channel: "#alerts"
+        webhook_url: "https://alerts.example.internal/webhook/demo-secret-123"
+  - name: pagerduty-oncall
+    pagerduty_configs:
+      - routing_key: "${PD_ROUTING_KEY}"

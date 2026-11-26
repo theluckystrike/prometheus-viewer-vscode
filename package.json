@@ -1,0 +1,326 @@
+{
+  "name": "zovo-prometheus-viewer",
+  "displayName": "Prometheus & Alertmanager View",
+  "description": "Inspect prometheus.yml, alertmanager.yml and *.rules.yml files in VS Code: scrape jobs, alert rules, routing tree and static checks, offline.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#451A03",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/prometheus-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/prometheus-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/prometheus-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "prometheus",
+    "alertmanager",
+    "promql",
+    "observability",
+    "monitoring",
+    "sre",
+    "devops",
+    "yaml"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-prom.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-prom.viewer",
+        "displayName": "Prometheus & Alertmanager View",
+        "selector": [
+          {
+            "filenamePattern": "prometheus.yml"
+          },
+          {
+            "filenamePattern": "prometheus.yaml"
+          },
+          {
+            "filenamePattern": "alertmanager.yml"
+          },
+          {
+            "filenamePattern": "alertmanager.yaml"
+          },
+          {
+            "filenamePattern": "*.rules.yml"
+          },
+          {
+            "filenamePattern": "*.alerts.yml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoProm.openWith",
+        "title": "Open in Prometheus & Alertmanager View",
+        "category": "Prometheus & Alertmanager View",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "zovoProm.openSample",
+        "title": "Open the Sample Prometheus File",
+        "category": "Prometheus & Alertmanager View"
+      },
+      {
+        "command": "zovoProm.openWalkthrough",
+        "title": "Get Started",
+        "category": "Prometheus & Alertmanager View"
+      },
+      {
+        "command": "zovoProm.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Prometheus & Alertmanager View"
+      },
+      {
+        "command": "zovoProm.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Prometheus & Alertmanager View"
+      },
+      {
+        "command": "zovoProm.auditObservability",
+        "title": "Audit Prometheus and Alertmanager config (Pro, 1 free try)",
+        "category": "Prometheus & Alertmanager View"
+      },
+      {
+        "command": "zovoProm.diffConfigs",
+        "title": "Compare two Prometheus or Alertmanager YAML files (Pro, 1 free try)",
+        "category": "Prometheus & Alertmanager View"
+      },
+      {
+        "command": "zovoProm.exportRuleBook",
+        "title": "Export alert runbook and scrape inventory (Pro, 1 free try)",
+        "category": "Prometheus & Alertmanager View"
+      },
+      {
+        "command": "zovoProm.zovoPro.auditObservability",
+        "title": "Zovo Pro: Audit Prometheus and Alertmanager config"
+      },
+      {
+        "command": "zovoProm.zovoPro.diffConfigs",
+        "title": "Zovo Pro: Compare two Prometheus or Alertmanager YAML files"
+      },
+      {
+        "command": "zovoProm.zovoPro.exportRuleBook",
+        "title": "Zovo Pro: Export alert runbook and scrape inventory"
+      },
+      {
+        "command": "zovoProm.zovoTitle.auditObservability",
+        "title": "Zovo Pro: Audit Prometheus and Alertmanager config"
+      },
+      {
+        "command": "zovoProm.zovoTitle.diffConfigs",
+        "title": "Zovo Pro: Compare two Prometheus or Alertmanager YAML files"
+      },
+      {
+        "command": "zovoProm.zovoTitle.exportRuleBook",
+        "title": "Zovo Pro: Export alert runbook and scrape inventory"
+      },
+      {
+        "command": "zovoProm.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoProm.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoProm.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoProm.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoProm.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoProm.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoProm.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoProm.zovoTitle.auditObservability",
+          "when": "activeCustomEditorId == 'zovo-prom.viewer' && config.zovoProm.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoProm.zovoTitle.diffConfigs",
+          "when": "activeCustomEditorId == 'zovo-prom.viewer' && config.zovoProm.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoProm.zovoTitle.exportRuleBook",
+          "when": "activeCustomEditorId == 'zovo-prom.viewer' && config.zovoProm.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoProm.openWith",
+          "when": "resourceFilename =~ /^(prometheus|alertmanager)\\.ya?ml$|\\.(rules|alerts)\\.ya?ml$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoProm.zovoPro.auditObservability",
+          "when": "resourceFilename =~ /^(prometheus|alertmanager)\\.ya?ml$|\\.(rules|alerts)\\.ya?ml$/i && !explorerResourceIsFolder && config.zovoProm.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoProm.zovoPro.diffConfigs",
+          "when": "resourceFilename =~ /^(prometheus|alertmanager)\\.ya?ml$|\\.(rules|alerts)\\.ya?ml$/i && !explorerResourceIsFolder && config.zovoProm.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoProm.zovoPro.exportRuleBook",
+          "when": "resourceFilename =~ /^(prometheus|alertmanager)\\.ya?ml$|\\.(rules|alerts)\\.ya?ml$/i && !explorerResourceIsFolder && config.zovoProm.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoProm.auditObservability",
+          "when": "config.zovoProm.showProTools"
+        },
+        {
+          "command": "zovoProm.diffConfigs",
+          "when": "config.zovoProm.showProTools"
+        },
+        {
+          "command": "zovoProm.exportRuleBook",
+          "when": "config.zovoProm.showProTools"
+        },
+        {
+          "command": "zovoProm.zovoPro.auditObservability",
+          "when": "false"
+        },
+        {
+          "command": "zovoProm.zovoPro.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoProm.zovoPro.exportRuleBook",
+          "when": "false"
+        },
+        {
+          "command": "zovoProm.zovoTitle.auditObservability",
+          "when": "false"
+        },
+        {
+          "command": "zovoProm.zovoTitle.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoProm.zovoTitle.exportRuleBook",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Prometheus & Alertmanager View",
+      "properties": {
+        "zovoProm.maxFileMB": {
+          "type": "number",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 64,
+          "description": "Files up to this size open in Prometheus & Alertmanager View."
+        },
+        "zovoProm.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Scrape jobs, alert rules and routes shown on one page."
+        },
+        "zovoProm.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (config audit, YAML diff and alert runbook export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoProm.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Prometheus or Alertmanager files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoProm.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.promview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoProm.start",
+        "title": "Get started with Prometheus & Alertmanager View",
+        "description": "Inspect prometheus.yml, alertmanager.yml, *.rules.yml and *.alerts.yml files in VS Code: scrape jobs, alert rules, routing tree and static findings, offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Prometheus or Alertmanager file",
+            "description": "Click any prometheus.yml, alertmanager.yml, *.rules.yml or *.alerts.yml file in the Explorer, or run Open in Prometheus & Alertmanager View.\n[Open the sample Prometheus file](command:zovoProm.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A Prometheus config open in the viewer showing scrape jobs, alert rules, receivers and static findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoProm.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

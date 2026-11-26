@@ -1,0 +1,25 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - "alerts.rules.yml"
+
+scrape_configs:
+  - job_name: prometheus
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: api-gateway
+    scheme: https
+    scrape_interval: 10s
+    tls_config:
+      insecure_skip_verify: true
+    bearer_token: "prom_live_example_token_991"
+    static_configs:
+      - targets: ["api-1.internal:8443", "api-2.internal:8443"]
+
+  - job_name: api-gateway
+    static_configs:
+      - targets: ["api-3.internal:8443"]
